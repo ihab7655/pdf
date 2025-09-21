@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>صفحة PDF قابلة للكتابة - بدون هوامش علوية</title>
+
+  <style>
+    body{
+      background:#e6e6e6;
+      font-family: Arial, sans-serif;
+      padding: 20px;
+      box-sizing: border-box;
+    }
+
+    .wrap{
+      display:flex;
+      gap:16px;
+      align-items:flex-start;
+      justify-content:center;
+      margin-bottom:18px;
+    }
+
+    button{
+      padding:8px 14px;
+      font-size:16px;
+      cursor:pointer;
+      border-radius:6px;
+      border:1px solid #999;
+      background:white;
+    }
+
+    /* صفحة A4 */
+    .page{
+      width:210mm;
+      height:297mm;
+      background:white;
+      box-shadow:0 8px 20px rgba(0,0,0,0.25);
+      border:1px solid #ddd;
+      padding:5mm;       /* تصغير الحواف الداخلية */
+      padding-top:2mm;   /* رأس صغير جداً */
+      box-sizing:border-box;
+      overflow:auto;
+    }
+
+    /* منطقة الكتابة */
+    .editable{
+      width:100%;
+      height:100%;
+      outline:none;
+      white-space:pre-wrap;
+      font-size:17px;     /* خط أصغر ليستوعب أكثر */
+      line-height:1.4;    /* مسافة أسطر أصغر */
+      overflow-y:auto;
+    }
+
+    /* الطباعة */
+    @media print{
+      body, html {
+        margin:0;
+        padding:0;
+        background: white;
+      }
+      .page{
+        box-shadow:none;
+        border:none;
+        margin:0;
+        width:210mm;
+        height:297mm;
+        padding:5mm;
+        padding-top:2mm;
+        overflow:hidden;
+      }
+      .editable{
+        height:100%;
+        overflow:hidden;
+      }
+      .wrap{
+        display:none; /* إخفاء زر الطباعة عند الطباعة */
+      }
+      @page {
+        size: A4;
+        margin:0; /* إلغاء هوامش الطباعة */
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="wrap">
+    <button onclick="window.print()">طباعة كـ PDF</button>
+  </div>
+
+  <div class="page">
+    <div class="editable" contenteditable="true">
+      اكتب هنا... (الآن الصفحة أصغر هوامش وخط مضغوط ليستوعب النص أكثر)
+    </div>
+  </div>
+
+</body>
+</html>
